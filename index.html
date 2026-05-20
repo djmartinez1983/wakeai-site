@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAKE AI | Dieta, Microbioma y Ejercicio para SpA</title>
+  <meta name="description" content="Guía educativa inicial para personas con espondiloartritis: dieta antiinflamatoria, microbioma, ejercicio y bienestar no farmacológico." />
+  <meta name="author" content="WAKE AI" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="WAKE AI | Dieta, Microbioma y Ejercicio para SpA" />
+  <meta property="og:description" content="Alivia tu dolor. Reconecta con tu cuerpo. Guía educativa para el abordaje no farmacológico de la espondiloartritis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.wakeai.com.co" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="80">✦</text></svg>' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Shadows+Into+Light&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" defer></script>
+
+  <style>
+    /* ─── Variables ─────────────────────────────────────────────── */
+    :root {
+      --bg:           #F8F5F7;
+      --bg-soft:      #EFE7F1;
+      --bg-warm:      #E8DAD8;
+      --lavender:     #A597B2;
+      --mauve:        #C6B7CC;
+      --purple:       #5A4E82;
+      --purple-dark:  #37314F;
+      --blue-lav:     #7A84A3;
+      --gold:         #D9C27A;
+      --text:         #3F3D46;
+      --text-soft:    #6F6875;
+      --white:        #FFFFFF;
+      --border:       rgba(198,183,204,0.42);
+      --shadow:       0 22px 65px rgba(63,61,70,0.10);
+      --shadow-soft:  0 12px 32px rgba(63,61,70,0.08);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 18%,  rgba(217,194,122,0.18), transparent 26%),
+        radial-gradient(circle at 92% 16%, rgba(198,183,204,0.35), transparent 32%),
+        linear-gradient(135deg, var(--bg) 0%, var(--bg-soft) 48%, var(--bg-warm) 100%);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Layout helpers ─────────────────────────────────────────── */
+    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+
+    /* ─── Hero background ────────────────────────────────────────── */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 88px 0 auto 0;
+      height: 560px;
+      background:
+        linear-gradient(90deg, rgba(248,245,247,0.94) 0%, rgba(248,245,247,0.64) 38%, rgba(239,231,241,0.44) 100%),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=80");
+      background-size: cover;
+      background-position: center 56%;
+      opacity: 0.86;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      top: 510px; left: -5%;
+      width: 110%; height: 170px;
+      background: rgba(248,245,247,0.94);
+      border-radius: 50% 50% 0 0 / 55% 55% 0 0;
+      z-index: 0;
+    }
+
+    /* ─── Decorative elements ─────────────────────────────────────── */
+    .soft-line {
+      position: absolute; top: 268px; right: -80px;
+      width: 620px; height: 300px;
+      border: 1px solid rgba(255,255,255,0.66);
+      border-left: 0; border-bottom: 0;
+      border-radius: 52% 48% 42% 58%;
+      transform: rotate(-13deg);
+      z-index: 1; pointer-events: none;
+    }
+    .gold-spark {
+      position: absolute; top: 248px; right: 19%;
+      color: var(--gold); font-size: 2.4rem; z-index: 2;
+      filter: drop-shadow(0 6px 20px rgba(217,194,122,0.35));
+    }
+
+    /* ─── Header / Navbar ─────────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.76);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(198,183,204,0.28);
+    }
+    .navbar {
+      min-height: 88px;
+      display: flex; align-items: center; justify-content: space-between; gap: 26px;
+      position: relative; z-index: 3;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 245px; }
+    .brand-mark {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1.7px solid var(--purple);
+      display: grid; place-items: center;
+      color: var(--purple); background: rgba(255,255,255,0.56); flex-shrink: 0;
+    }
+    .brand-mark svg { width: 34px; height: 34px; }
+    .brand-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.55rem; font-weight: 700;
+      line-height: 0.82; letter-spacing: 0.02em; color: var(--purple);
+    }
+    .brand-subtitle { margin-top: 6px; font-size: 0.86rem; color: var(--text-soft); }
+
+    nav { display: flex; gap: clamp(17px,2.4vw,36px); align-items: center; color: var(--purple); font-weight: 600; }
+    nav a { position: relative; padding: 10px 2px; font-size: 0.98rem; }
+    nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 3px; border-radius: 999px; background: var(--gold);
+      transform: scaleX(0); transition: transform .22s ease;
+    }
+    nav a:hover::after, nav a.active::after { transform: scaleX(1); }
+
+    .top-badge {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 999px; padding: 13px 20px;
+      border: 1px solid rgba(217,194,122,0.40);
+      background: rgba(255,255,255,0.58);
+      box-shadow: 0 8px 28px rgba(90,78,130,0.07);
+      color: var(--purple); font-weight: 700; white-space: nowrap;
+    }
+    .top-badge span:first-child { color: var(--gold); font-size: 1.35rem; }
+
+    .mobile-menu-btn {
+      display: none; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.65); border-radius: 14px;
+      padding: 10px 13px; color: var(--purple); font-weight: 800;
+      cursor: pointer; font-size: 1.1rem;
+    }
+    .mobile-menu {
+      display: none; padding: 0 18px 18px; position: relative; z-index: 4;
+    }
+    .mobile-menu a {
+      display: block; padding: 12px 0; color: var(--purple);
+      border-top: 1px solid rgba(198,183,204,0.28); font-weight: 700;
+    }
+    .mobile-menu.open { display: block; }
+
+    /* ─── Hero ────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 520px; display: grid; align-items: center;
+      padding: 72px 0 70px; position: relative; z-index: 2;
+    }
+    .hero-content { max-width: 630px; }
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.1rem,7vw,5.75rem); line-height: 0.93;
+      letter-spacing: -0.055em; color: var(--purple-dark); font-weight: 600;
+    }
+    .hero p {
+      margin: 28px 0 0; max-width: 525px; color: #565164;
+      font-size: 1.08rem; line-height: 1.72; font-weight: 450;
+    }
+
+    /* ─── Buttons ─────────────────────────────────────────────────── */
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 58px; padding: 0 27px; border-radius: 18px;
+      font-weight: 800; font-size: 1rem; cursor: pointer;
+      border: none; font-family: inherit;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #8E84C1, #6F67AA); color: white;
+      box-shadow: 0 16px 34px rgba(90,78,130,0.22);
+    }
+    .btn-primary:hover { box-shadow: 0 20px 40px rgba(90,78,130,0.30); }
+    .btn-primary .icon { color: var(--gold); font-size: 1.35rem; }
+    .btn-secondary {
+      border: 1.5px solid rgba(90,78,130,0.58) !important;
+      color: var(--purple); background: rgba(255,255,255,0.58);
+      box-shadow: 0 12px 28px rgba(90,78,130,0.06);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.84); }
+    .play-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-grid; place-items: center;
+      font-size: .72rem; padding-left: 2px; flex-shrink: 0;
+    }
+
+    /* ─── Cards section ───────────────────────────────────────────── */
+    .cards {
+      margin-top: -20px; display: grid;
+      grid-template-columns: repeat(3,1fr); gap: 26px;
+      position: relative; z-index: 3;
+    }
+    .card {
+      min-height: 176px;
+      display: grid; grid-template-columns: 90px 1fr; gap: 23px;
+      align-items: center; padding: 26px 28px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,255,255,0.58));
+      border: 1px solid rgba(255,255,255,0.72);
+      box-shadow: var(--shadow); backdrop-filter: blur(14px);
+    }
+    .card-icon {
+      width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(165,151,178,0.48), rgba(198,183,204,0.72));
+      color: white;
+    }
+    .card-icon svg { width: 50px; height: 50px; stroke-width: 1.4; }
+    .card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.75rem; color: var(--purple); font-weight: 700;
+    }
+    .mini-line { width: 36px; height: 2px; background: var(--gold); margin: 9px 0 12px; border-radius: 999px; }
+    .card p { font-size: .94rem; line-height: 1.55; color: var(--text-soft); }
+    .card-arrow { margin-top: 8px; display: flex; justify-content: flex-end; color: var(--purple); font-size: 1.7rem; line-height: 1; }
+
+    /* ─── Glass panels (notice, warning, contact, dashboard-card) ─── */
+    .glass-panel {
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(239,231,241,0.54));
+      border: 1px solid rgba(255,255,255,0.72);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(15px);
+    }
+
+    /* ─── Notice ──────────────────────────────────────────────────── */
+    .notice {
+      margin: 28px 0 0; padding: 22px 30px;
+      display: grid; grid-template-columns: 74px 1fr auto;
+      gap: 22px; align-items: center; position: relative; z-index: 3;
+    }
+    .notice-icon {
+      width: 62px; height: 62px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(165,151,178,0.62), rgba(198,183,204,0.84));
+      color: white; font-size: 1.6rem;
+    }
+    .notice h2 {
+      font-family: "Cormorant Garamond", serif; color: var(--purple);
+      font-size: 1.8rem; line-height: 1.15;
+    }
+    .notice p { margin: 8px 0 0; font-size: .96rem; line-height: 1.55; color: var(--text-soft); }
+    .signature {
+      font-family: "Shadows Into Light", cursive;
+      font-size: 2rem; color: #8F7DB8; white-space: nowrap;
+    }
+
+    /* ─── Warning ─────────────────────────────────────────────────── */
+    .warning {
+      margin: 28px 0 0; padding: 24px 28px;
+      display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start;
+      border-color: rgba(217,194,122,0.36);
+      background: rgba(255,255,255,0.76);
+    }
+    .warning-icon {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: rgba(217,194,122,0.18); color: #9B7622;
+      border: 1px solid rgba(217,194,122,0.40); font-weight: 900; font-size: 1.1rem;
+    }
+    .warning strong { display: block; color: var(--purple-dark); margin-bottom: 6px; }
+    .warning p { color: var(--text-soft); line-height: 1.65; font-size: .96rem; }
+
+    /* ─── Sections ────────────────────────────────────────────────── */
+    .section { padding: 80px 0; position: relative; z-index: 3; }
+    .section-title {
+      text-align: center; margin: 0 0 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem,4.8vw,3.5rem); color: var(--purple-dark); line-height: 1;
+    }
+    .section-lead {
+      text-align: center; max-width: 840px; margin: 0 auto 36px;
+      color: var(--text-soft); font-size: 1.03rem; line-height: 1.7;
+    }
+
+    /* ─── Dashboard grid ──────────────────────────────────────────── */
+    .summary-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 24px; }
+    .summary-card {
+      background: rgba(255,255,255,0.78); border: 1px solid var(--border);
+      border-left: 5px solid var(--lavender); border-radius: 20px;
+      padding: 18px; box-shadow: var(--shadow-soft);
+    }
+    .summary-card h3 { margin-bottom: 8px; color: var(--purple-dark); font-size: 1rem; }
+    .summary-card p { color: var(--text-soft); line-height: 1.55; font-size: .92rem; }
+
+    /* ─── Tabs ────────────────────────────────────────────────────── */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin: 0 0 28px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.66);
+      color: var(--purple); font-weight: 800; border-radius: 999px;
+      padding: 12px 18px; cursor: pointer; font: inherit;
+      transition: all .2s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--purple); color: white; border-color: var(--purple);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── Dashboard card ──────────────────────────────────────────── */
+    .dash-card { padding: 26px; margin-bottom: 24px; }
+    .dash-card h3 {
+      margin: 0 0 10px; font-family: "Cormorant Garamond", serif;
+      color: var(--purple); font-size: 2rem;
+    }
+    .dash-card > p { color: var(--text-soft); line-height: 1.7; }
+
+    .chart-container {
+      position: relative; width: 100%; height: 395px;
+      background: rgba(255,255,255,0.82); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; box-shadow: var(--shadow-soft);
+      margin-top: 18px;
+    }
+
+    /* ─── Mechanism diagram ───────────────────────────────────────── */
+    .mechanism {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 16px; align-items: center; margin-top: 20px;
+    }
+    .mech-box {
+      background: rgba(255,255,255,0.82); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; min-height: 170px;
+      text-align: center; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .mech-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+    .mech-emoji { font-size: 2.5rem; }
+    .mech-box h4 { margin: 10px 0 8px; color: var(--purple-dark); }
+    .mech-box small { color: var(--text-soft); font-size: .88rem; }
+    .mech-arrow { color: var(--gold); font-size: 2rem; font-weight: 800; text-align: center; }
+    #mech-details {
+      margin-top: 18px; border-radius: 18px;
+      background: rgba(255,255,255,0.78); border: 1px solid var(--border);
+      padding: 18px; color: var(--text-soft); line-height: 1.6;
+    }
+
+    /* ─── Two-column layout ───────────────────────────────────────── */
+    .two-cols { display: grid; grid-template-columns: 1.35fr .85fr; gap: 24px; align-items: start; }
+
+    /* ─── Food list ───────────────────────────────────────────────── */
+    .food-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .food-controls button {
+      border: none; border-radius: 999px; padding: 10px 14px;
+      font-weight: 800; cursor: pointer; font: inherit;
+      transition: opacity .15s ease;
+    }
+    .food-controls button:hover { opacity: .82; }
+    .btn-green  { background: #d1fae5; color: #065f46; }
+    .btn-yellow { background: #fef3c7; color: #92400e; }
+    .btn-red    { background: #fee2e2; color: #991b1b; }
+    .food-item {
+      background: rgba(255,255,255,0.84); border: 1px solid var(--border);
+      border-left: 5px solid var(--lavender); border-radius: 16px;
+      padding: 13px; margin-bottom: 10px; line-height: 1.5;
+    }
+    .food-item strong { color: var(--purple-dark); }
+    .food-item span { color: var(--text-soft); font-size: .9rem; }
+
+    /* ─── Exercise form ───────────────────────────────────────────── */
+    .form-grid { display: grid; gap: 14px; }
+    label.field-label { font-weight: 800; color: var(--purple-dark); font-size: .92rem; display: block; }
+    select {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.82);
+      color: var(--text); font: inherit; margin-top: 7px;
+    }
+    .result-box {
+      display: none; margin-top: 18px; border-radius: 18px;
+      background: rgba(255,255,255,0.84); border: 1px solid var(--border);
+      padding: 18px; color: var(--text-soft); line-height: 1.6;
+    }
+    .result-box strong { color: var(--purple-dark); }
+    .result-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .result-box li { margin-bottom: 6px; }
+
+    /* ─── Contact ─────────────────────────────────────────────────── */
+    .contact {
+      margin-top: 32px; padding: 30px; text-align: center;
+    }
+    .contact h2 {
+      margin: 0 0 10px; font-family: "Cormorant Garamond", serif;
+      color: var(--purple); font-size: 2.4rem;
+    }
+    .contact p { color: var(--text-soft); line-height: 1.65; }
+    .contact a { color: var(--purple); font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ─── Footer ──────────────────────────────────────────────────── */
+    footer {
+      position: relative; z-index: 3; padding: 36px 0;
+      text-align: center; color: var(--text-soft);
+      background: rgba(255,255,255,0.50);
+      border-top: 1px solid rgba(198,183,204,0.28);
+    }
+    footer strong { color: var(--purple); }
+    footer small { display: block; margin-top: 6px; font-size: .82rem; }
+
+    /* ─── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      nav, .top-badge { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+      .brand { min-width: auto; }
+      .cards, .summary-grid, .two-cols { grid-template-columns: 1fr; }
+      .notice { grid-template-columns: 62px 1fr; }
+      .signature { grid-column: 2; font-size: 1.7rem; }
+      .mechanism { grid-template-columns: 1fr; }
+      .mech-arrow { transform: rotate(90deg); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .brand-title { font-size: 2rem; }
+      .brand-subtitle { font-size: .75rem; }
+      .brand-mark { width: 48px; height: 48px; }
+      .hero-bg::before { height: 650px; background-position: center; }
+      .hero { min-height: 550px; padding-top: 52px; }
+      .hero p { font-size: 1rem; }
+      .btn { width: 100%; }
+      .card { grid-template-columns: 74px 1fr; padding: 22px; }
+      .card-icon { width: 66px; height: 66px; }
+      .notice, .warning { grid-template-columns: 1fr; }
+      .signature { grid-column: auto; }
+      .chart-container { height: 315px; padding: 10px; }
+      .soft-line, .gold-spark { display: none; }
+      .section { padding: 56px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ── Hero background wrapper ─────────────────────────── -->
+  <div class="hero-bg">
+    <div class="soft-line" aria-hidden="true"></div>
+    <div class="gold-spark" aria-hidden="true">✦</div>
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <header>
+      <div class="container navbar">
+        <a href="#inicio" class="brand" aria-label="WAKE AI – ir al inicio">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 6l2.3 7.4L34 16l-7.7 2.6L24 26l-2.3-7.4L14 16l7.7-2.6L24 6z" stroke="currentColor"/>
+              <path d="M9 35c5-5 10-5 15 0s10 5 15 0" stroke="currentColor" stroke-linecap="round"/>
+              <path d="M12 41c4-3 8-3 12 0s8 3 12 0" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">WAKE</div>
+            <div class="brand-subtitle">Conciencia y bienestar</div>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <a class="active" href="#inicio">Inicio</a>
+          <a href="#metodo">Método</a>
+          <a href="#dashboard">Dieta SpA</a>
+          <a href="#ejercicio">Ejercicio</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="top-badge" aria-hidden="true"><span>✦</span><span>WAKE + Conciencia - Dolor</span></div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú de navegación" aria-expanded="false" id="menuToggle">☰</button>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu container" role="navigation" aria-label="Menú móvil">
+        <a href="#inicio"    onclick="closeMobileMenu()">Inicio</a>
+        <a href="#metodo"    onclick="closeMobileMenu()">Método</a>
+        <a href="#dashboard" onclick="closeMobileMenu()">Dieta SpA</a>
+        <a href="#ejercicio" onclick="closeMobileMenu()">Ejercicio</a>
+        <a href="#contacto"  onclick="closeMobileMenu()">Contacto</a>
+      </div>
+    </header>
+
+    <!-- ── Hero ────────────────────────────────────────────── -->
+    <main>
+      <section id="inicio" class="hero" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-content">
+            <h1 id="hero-heading">Alivia tu dolor.<br>Reconecta con tu cuerpo.</h1>
+            <p>En WAKE unimos nutrición, microbioma, ejercicio y bienestar para ayudarte a reducir el dolor, recuperar tu energía y vivir con más libertad.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary"
+                 href="https://chatgpt.com/g/g-693796436ee48191bb2b4adcce0cf4ff-spadieta"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="Abrir el GPT personalizado SpA Dieta (se abre en nueva pestaña)">
+                <span class="icon" aria-hidden="true">✦</span>
+                Abrir GPT SpA Dieta
+              </a>
+              <a class="btn btn-secondary"
+                 href="https://www.youtube.com/watch?v=ZG-3g4OUSjc"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="Ver video educativo en YouTube (se abre en nueva pestaña)">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                Ver video en YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Método: 3 cards ────────────────────────────────── -->
+      <section id="metodo" class="container" aria-labelledby="metodo-heading">
+        <h2 id="metodo-heading" class="sr-only">Nuestro método</h2>
+        <div class="cards">
+          <!-- Dieta -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+                <path d="M32 56C29 37 19 27 8 20c17-4 29 4 34 21"/>
+                <path d="M30 55c3-22 12-34 26-43 1 18-7 31-25 38"/>
+                <path d="M19 28l12 8M29 20l8 19M42 29l-11 8"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Dieta</h3>
+              <div class="mini-line"></div>
+              <p>Alimentación antiinflamatoria y personalizada para calmar tu sistema inmune y nutrir cada célula.</p>
+              <div class="card-arrow" aria-hidden="true">→</div>
+            </div>
+          </article>
+
+          <!-- Microbioma -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+                <path d="M22 13c-8 4-8 18-1 22 6 4 1 15 12 17 11 1 8-11 14-13 9-4 7-19-2-22-9-3-10 5-16 3-4-1-3-9-7-7z"/>
+                <path d="M24 31c8-6 16 6 8 10M40 24c-6 0-8 7-3 11M21 42c5-2 9 1 10 6"/>
+                <circle cx="19" cy="22" r="2"/><circle cx="44" cy="45" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Microbioma</h3>
+              <div class="mini-line"></div>
+              <p>Equilibramos tu microbiota intestinal para mejorar la inflamación, el dolor y tu bienestar mental.</p>
+              <div class="card-arrow" aria-hidden="true">→</div>
+            </div>
+          </article>
+
+          <!-- Ejercicio -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor">
+                <circle cx="32" cy="15" r="6"/>
+                <path d="M32 23v15M20 34c5-6 19-6 24 0M24 38l-9 11M40 38l9 11M24 50h16"/>
+                <path d="M14 54c8 4 28 4 36 0"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Ejercicio</h3>
+              <div class="mini-line"></div>
+              <p>Movimiento terapéutico y consciente para fortalecer tu cuerpo, tu mente y tu resiliencia.</p>
+              <div class="card-arrow" aria-hidden="true">→</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Confianza -->
+        <section class="notice glass-panel" aria-label="Mensaje de confianza">
+          <div class="notice-icon" aria-hidden="true">✦</div>
+          <div>
+            <h2>Diseñado para acompañarte con calma, claridad y evidencia.</h2>
+            <p>Basado en neurociencia, nutrición clínica y experiencia real con personas que viven con SpA.</p>
+          </div>
+          <div class="signature">Estás en WAKE.&thinsp;♡</div>
+        </section>
+
+        <!-- Advertencia -->
+        <section class="warning glass-panel" aria-label="Advertencia profesional">
+          <div class="warning-icon" aria-hidden="true">!</div>
+          <div>
+            <strong>Advertencia importante</strong>
+            <p>Esta herramienta es una guía inicial de orientación educativa para abordar la enfermedad de manera no farmacológica mientras recibes ayuda profesional integral. No busca reemplazar la consulta con nutrición clínica, deportología, fisioterapia, medicina del deporte, reumatología u otros profesionales de salud. Las recomendaciones deben individualizarse según diagnóstico, actividad de la enfermedad, comorbilidades, medicamentos, estado nutricional, capacidad funcional y objetivos personales.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div><!-- /.hero-bg -->
+
+  <!-- ── Tablero educativo ────────────────────────────────────── -->
+  <section id="dashboard" class="section" aria-labelledby="dashboard-heading">
+    <div class="container">
+      <h2 id="dashboard-heading" class="section-title">Tablero educativo SpA</h2>
+      <p class="section-lead">Una síntesis interactiva para explorar dieta, microbioma, ejercicio y recomendaciones iniciales de autocuidado no farmacológico.</p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>🥗 Dieta antiinflamatoria</h3>
+          <p>Prioriza patrones mediterráneos, alimentos reales, fibra, omega-3 y reducción de ultraprocesados.</p>
+        </div>
+        <div class="summary-card">
+          <h3>🦠 Microbioma</h3>
+          <p>El eje intestino-articulación ofrece una explicación fisiopatológica útil para educar al paciente.</p>
+        </div>
+        <div class="summary-card">
+          <h3>🏋️ Movimiento</h3>
+          <p>La actividad física estructurada mejora dolor, función, rigidez, movilidad y calidad de vida.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Contenidos del tablero educativo">
+        <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-overview"   onclick="showTab('overview',   this)">Resumen</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-patho"      onclick="showTab('patho',      this)">Eje intestino-articulación</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-diet"       onclick="showTab('diet',       this)">Dieta</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-microbiome" onclick="showTab('microbiome', this)">Microbioma</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-exercise"   onclick="showTab('exercise',   this)" id="ejercicio">Ejercicio</button>
+      </div>
+
+      <!-- Tab: Overview -->
+      <div id="tab-overview" class="tab-panel active" role="tabpanel">
+        <div class="dash-card glass-panel">
+          <h3>Resumen para la práctica</h3>
+          <p>Las intervenciones no farmacológicas no sustituyen el tratamiento médico, pero pueden acompañar el control del dolor, la función y la salud metabólica. Este módulo resume conceptos educativos útiles para iniciar una conversación clínica estructurada.</p>
+          <div class="chart-container"><canvas id="overviewChart" aria-label="Gráfico de barras: impacto relativo de intervenciones"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Tab: Pathophysiology -->
+      <div id="tab-patho" class="tab-panel" role="tabpanel">
+        <div class="dash-card glass-panel">
+          <h3>Hipótesis del eje intestino-articulación</h3>
+          <p>La disbiosis intestinal, la alteración de la barrera epitelial y la activación inmunológica pueden conectar la mucosa intestinal con la entesis y la inflamación articular.</p>
+          <div class="mechanism" aria-label="Diagrama: de disbiosis a inflamación articular">
+            <div class="mech-box" onmouseover="showDetails('dysbiosis')" onmouseout="resetDetails()" tabindex="0" aria-label="Disbiosis intestinal">
+              <div class="mech-emoji" aria-hidden="true">🦠</div>
+              <h4>1. Disbiosis</h4>
+              <small>Alteración de diversidad y metabolitos bacterianos.</small>
+            </div>
+            <div class="mech-arrow" aria-hidden="true">→</div>
+            <div class="mech-box" onmouseover="showDetails('barrier')" onmouseout="resetDetails()" tabindex="0" aria-label="Barrera intestinal">
+              <div class="mech-emoji" aria-hidden="true">🛡️</div>
+              <h4>2. Barrera intestinal</h4>
+              <small>Permeabilidad, activación inmune y señales inflamatorias.</small>
+            </div>
+            <div class="mech-arrow" aria-hidden="true">→</div>
+            <div class="mech-box" onmouseover="showDetails('enthesis')" onmouseout="resetDetails()" tabindex="0" aria-label="Entesis e inflamación articular">
+              <div class="mech-emoji" aria-hidden="true">🦴</div>
+              <h4>3. Entesis</h4>
+              <small>Tráfico inmune e inflamación músculo-esquelética.</small>
+            </div>
+          </div>
+          <div id="mech-details" aria-live="polite">Pasa el cursor sobre cada bloque para ver una explicación breve.</div>
+        </div>
+      </div>
+
+      <!-- Tab: Diet -->
+      <div id="tab-diet" class="tab-panel" role="tabpanel">
+        <div class="two-cols">
+          <div class="dash-card glass-panel">
+            <h3>Eficacia comparativa de intervenciones</h3>
+            <p>Visualización educativa de intervenciones no farmacológicas según magnitud clínica y certeza aproximada de evidencia.</p>
+            <div class="chart-container"><canvas id="dietChart" aria-label="Gráfico de burbujas: intervenciones dietarias"></canvas></div>
+          </div>
+          <div class="dash-card glass-panel">
+            <h3>Semáforo nutricional</h3>
+            <p>Selecciona una categoría:</p>
+            <div class="food-controls">
+              <button class="btn-green"  onclick="filterFood('green')"  aria-label="Mostrar alimentos recomendados">Preferir</button>
+              <button class="btn-yellow" onclick="filterFood('yellow')" aria-label="Mostrar alimentos a moderar">Moderar</button>
+              <button class="btn-red"    onclick="filterFood('red')"    aria-label="Mostrar alimentos a evitar">Evitar</button>
+            </div>
+            <div id="food-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Microbiome -->
+      <div id="tab-microbiome" class="tab-panel" role="tabpanel">
+        <div class="dash-card glass-panel">
+          <h3>Perfil educativo del microbioma</h3>
+          <p>Comparación conceptual de microorganismos asociados a producción de metabolitos protectores y bacterias relacionadas con inflamación intestinal.</p>
+          <div class="chart-container"><div id="microbiomePlot" style="width:100%;height:100%;" aria-label="Gráfico de barras: abundancia bacteriana relativa"></div></div>
+        </div>
+      </div>
+
+      <!-- Tab: Exercise -->
+      <div id="tab-exercise" class="tab-panel" role="tabpanel">
+        <div class="two-cols">
+          <div class="dash-card glass-panel">
+            <h3>Impacto multidimensional del ejercicio</h3>
+            <p>Menor área en el radar representa menor severidad sintomática y mejor estado funcional.</p>
+            <div class="chart-container"><canvas id="exerciseRadar" aria-label="Gráfico de radar: comparación sedentario vs. ejercicio adaptado"></canvas></div>
+          </div>
+          <div class="dash-card glass-panel">
+            <h3>Constructor inicial de recomendación</h3>
+            <p>Selecciona el perfil para generar una recomendación educativa inicial.</p>
+            <div class="form-grid">
+              <label class="field-label" for="axial-status">Estado axial
+                <select id="axial-status">
+                  <option value="early">Inflamatorio temprano / rigidez predominante</option>
+                  <option value="advanced">Movilidad reducida / anquilosis establecida</option>
+                </select>
+              </label>
+              <label class="field-label" for="activity-level">Actividad de enfermedad
+                <select id="activity-level">
+                  <option value="high">Alta actividad o dolor importante</option>
+                  <option value="controlled">Actividad controlada</option>
+                </select>
+              </label>
+              <button class="btn btn-primary" type="button" onclick="generatePrescription()">Generar recomendación</button>
+            </div>
+            <div id="ex-result" class="result-box" role="region" aria-live="polite" aria-label="Resultado de la recomendación"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contacto -->
+      <section id="contacto" class="contact glass-panel" aria-labelledby="contacto-heading">
+        <h2 id="contacto-heading">Contacto</h2>
+        <p>Para contacto académico, clínico o institucional:<br>
+          <a href="mailto:djmartinez@keralty.co">djmartinez@keralty.co</a>
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <strong>WAKE + Conciencia - Dolor</strong><br>
+      © 2026 WAKE AI. Todos los derechos reservados.
+      <small>Contenido educativo. No sustituye valoración médica, nutricional ni deportiva individualizada.</small>
+    </div>
+  </footer>
+
+  <!-- ── Visually hidden helper ──────────────────────────────── -->
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+
+  <!-- ── Scripts ─────────────────────────────────────────────── -->
+  <script>
+    /* ── Mobile menu ──────────────────────────────────────────── */
+    function toggleMobileMenu() {
+      const menu   = document.getElementById('mobileMenu');
+      const toggle = document.getElementById('menuToggle');
+      const open   = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+    }
+
+    /* ── Tabs ─────────────────────────────────────────────────── */
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      if (tabId === 'microbiome' && window.Plotly) {
+        setTimeout(() => Plotly.relayout('microbiomePlot', { autosize: true }), 80);
+      }
+    }
+
+    /* ── Food database ────────────────────────────────────────── */
+    const foodDb = [
+      { name: 'Pescado graso / Omega-3',         cat: 'green',  detail: 'Salmón, sardinas, trucha o atún. Puede apoyar un patrón antiinflamatorio.' },
+      { name: 'Aceite de oliva extra virgen',     cat: 'green',  detail: 'Grasa monoinsaturada y polifenoles; base del patrón mediterráneo.' },
+      { name: 'Frutas rojas y vegetales coloridos', cat: 'green', detail: 'Aportan fibra, antioxidantes y compuestos bioactivos.' },
+      { name: 'Legumbres y fibra soluble',        cat: 'green',  detail: 'Favorecen metabolitos bacterianos como ácidos grasos de cadena corta.' },
+      { name: 'Lácteos fermentados',              cat: 'yellow', detail: 'Yogur/kéfir natural pueden ser útiles según tolerancia individual.' },
+      { name: 'Almidones y panificados',          cat: 'yellow', detail: 'Individualizar por tolerancia, actividad física, peso y síntomas gastrointestinales.' },
+      { name: 'Solanáceas',                       cat: 'yellow', detail: 'No deben eliminarse de rutina; evaluar si el paciente refiere sensibilidad clara.' },
+      { name: 'Ultraprocesados',                  cat: 'red',    detail: 'Alta densidad calórica, baja calidad nutricional y mayor carga inflamatoria/metabólica.' },
+      { name: 'Bebidas azucaradas',               cat: 'red',    detail: 'Favorecen exceso calórico y peor perfil metabólico.' },
+      { name: 'Alcohol en exceso',                cat: 'red',    detail: 'Puede aumentar riesgo metabólico, gastrointestinal y farmacológico.' }
+    ];
+
+    function filterFood(cat) {
+      const list = document.getElementById('food-list');
+      const colorMap = { green: '#10b981', yellow: '#f59e0b', red: '#ef4444' };
+      list.innerHTML = '';
+      foodDb.filter(f => f.cat === cat).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'food-item';
+        div.style.borderLeftColor = colorMap[cat];
+        div.innerHTML = `<strong>${item.name}</strong><br><span>${item.detail}</span>`;
+        list.appendChild(div);
+      });
+    }
+
+    /* ── Mechanism hover ─────────────────────────────────────── */
+    function showDetails(part) {
+      const box = document.getElementById('mech-details');
+      const content = {
+        dysbiosis: '<strong>Disbiosis:</strong> una menor diversidad y reducción de bacterias productoras de butirato puede alterar la función de barrera y modificar señales inmunes.',
+        barrier:   '<strong>Barrera intestinal:</strong> el aumento de permeabilidad puede facilitar estímulos inmunológicos y citocinas relacionadas con inflamación sistémica.',
+        enthesis:  '<strong>Entesis:</strong> la activación de ejes inmunes como IL-23/IL-17 ayuda a explicar la conexión entre intestino, entesis y síntomas músculo-esqueléticos.'
+      };
+      box.innerHTML = content[part] || '';
+    }
+    function resetDetails() {
+      document.getElementById('mech-details').innerHTML = 'Pasa el cursor sobre cada bloque para ver una explicación breve.';
+    }
+
+    /* ── Exercise prescription ───────────────────────────────── */
+    function generatePrescription() {
+      const axial    = document.getElementById('axial-status').value;
+      const activity = document.getElementById('activity-level').value;
+      const result   = document.getElementById('ex-result');
+      let html = '';
+
+      if (activity === 'high') {
+        html = `<strong>Perfil con alta actividad o dolor importante</strong>
+          <ul>
+            <li>Priorizar movilidad suave, respiración, educación y ejercicios sin aumentar dolor.</li>
+            <li>Evitar impacto, cargas axiales intensas o entrenamientos extenuantes hasta valoración profesional.</li>
+            <li>Solicitar acompañamiento por reumatología, fisioterapia, deportología o medicina del deporte.</li>
+          </ul>`;
+      } else if (axial === 'early') {
+        html = `<strong>Perfil con actividad controlada y rigidez predominante</strong>
+          <ul>
+            <li>Combinar ejercicio aeróbico moderado, movilidad axial y fortalecimiento progresivo.</li>
+            <li>Frecuencia sugerida: 3 a 5 días por semana, ajustando a fatiga y dolor.</li>
+            <li>Registrar respuesta: dolor, rigidez matutina, sueño y tolerancia.</li>
+          </ul>`;
+      } else {
+        html = `<strong>Perfil con movilidad reducida</strong>
+          <ul>
+            <li>Enfocar en movilidad torácica, postura, respiración, equilibrio y fuerza funcional.</li>
+            <li>Usar progresión lenta, supervisada y adaptada a limitaciones estructurales.</li>
+            <li>Evitar movimientos balísticos o de alta velocidad sin valoración profesional.</li>
+          </ul>`;
+      }
+
+      result.innerHTML = html;
+      result.style.display = 'block';
+    }
+
+    /* ── Charts (run after Chart.js and Plotly load) ─────────── */
+    function initCharts() {
+      if (typeof Chart === 'undefined' || typeof Plotly === 'undefined') {
+        setTimeout(initCharts, 200);
+        return;
+      }
+
+      /* Shared chart defaults */
+      Chart.defaults.font.family = '"Inter", system-ui, sans-serif';
+      Chart.defaults.color       = '#6F6875';
+
+      /* 1. Overview bar */
+      new Chart(document.getElementById('overviewChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Dieta mediterránea', 'Ejercicio multicomponente', 'Microbioma / fibra', 'Educación'],
+          datasets: [{
+            label: 'Impacto educativo estimado',
+            data: [22, 35, 18, 25],
+            backgroundColor: ['rgba(165,151,178,.68)','rgba(122,132,163,.68)','rgba(217,194,122,.70)','rgba(198,183,204,.72)'],
+            borderColor:     ['#A597B2','#7A84A3','#D9C27A','#C6B7CC'],
+            borderWidth: 1.5, borderRadius: 12
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 45, title: { display: true, text: 'Impacto relativo' } } }
+        }
+      });
+
+      /* 2. Diet bubble */
+      new Chart(document.getElementById('dietChart'), {
+        type: 'bubble',
+        data: {
+          datasets: [{
+            label: 'Intervenciones',
+            data: [
+              { x: 3.6, y: 8,  r: 15, label: 'Dieta mediterránea' },
+              { x: 3.1, y: 7,  r: 13, label: 'Ejercicio + dieta' },
+              { x: 2.5, y: 6,  r: 10, label: 'Omega-3' },
+              { x: 2.1, y: 5,  r: 8,  label: 'Probióticos' },
+              { x: 1.6, y: 4,  r: 7,  label: 'Restricciones no individualizadas' }
+            ],
+            backgroundColor: 'rgba(122,132,163,.48)',
+            borderColor: '#7A84A3'
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `${ctx.raw.label}: impacto ${ctx.raw.x}/5, evidencia ${ctx.raw.y}/10` } }
+          },
+          scales: {
+            x: { min: 0, max: 5, title: { display: true, text: 'Magnitud clínica aproximada' } },
+            y: { min: 0, max: 10, title: { display: true, text: 'Certeza educativa aproximada' } }
+          }
+        }
+      });
+
+      /* 3. Microbiome Plotly */
+      Plotly.newPlot('microbiomePlot',
+        [
+          { x: ['F. prausnitzii','Bifidobacterium','Klebsiella','Ruminococcus'], y: [15,10,2,1],  name: 'Patrón protector',    type: 'bar', marker: { color: '#A597B2' } },
+          { x: ['F. prausnitzii','Bifidobacterium','Klebsiella','Ruminococcus'], y: [5,4,12,8],   name: 'Patrón inflamatorio', type: 'bar', marker: { color: '#7A84A3' } }
+        ],
+        {
+          barmode: 'group',
+          margin: { t: 30, r: 10, l: 40, b: 70 },
+          paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+          font: { family: 'Inter' },
+          legend: { orientation: 'h', y: -0.25 }
+        },
+        { responsive: true, displayModeBar: false }
+      );
+
+      /* 4. Exercise radar */
+      new Chart(document.getElementById('exerciseRadar'), {
+        type: 'radar',
+        data: {
+          labels: ['Dolor','Rigidez','Fatiga','Limitación funcional','Restricción movilidad'],
+          datasets: [
+            {
+              label: 'Sedentario / no estructurado',
+              data: [7,8,7,6,7],
+              backgroundColor: 'rgba(198,183,204,.28)', borderColor: '#A597B2', pointBackgroundColor: '#A597B2'
+            },
+            {
+              label: 'Ejercicio adaptado',
+              data: [4,4,4,3,4],
+              backgroundColor: 'rgba(122,132,163,.22)', borderColor: '#7A84A3', pointBackgroundColor: '#7A84A3'
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { r: { min: 0, max: 10, ticks: { stepSize: 2 } } },
+          plugins: { tooltip: { callbacks: { footer: () => 'Menor puntuación = menor severidad' } } }
+        }
+      });
+    }
+
+    /* ── Init ─────────────────────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', () => {
+      filterFood('green');
+      initCharts();
+    });
+  </script>
+</body>
+</html>
